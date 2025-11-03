@@ -1,7 +1,6 @@
 'use client';
 
-import {useEffect, useState, useTransition} from 'react';
-import {useFormState} from 'react-dom';
+import {useEffect, useState, useTransition, useActionState} from 'react';
 import {useToast} from '@/hooks/use-toast';
 import type {AiPoweredImageOptimizationOutput} from '@/ai/flows/ai-powered-image-optimization';
 import {aiPoweredImageOptimization} from '@/ai/flows/ai-powered-image-optimization';
@@ -35,7 +34,7 @@ export function SpecSnapApp() {
   const [file, setFile] = useState<File | null>(null);
   const [originalImagePreview, setOriginalImagePreview] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
-  const [formState, formAction] = useFormState(processImageAction, initialState);
+  const [formState, formAction] = useActionState(processImageAction, initialState);
   const {toast} = useToast();
 
   useEffect(() => {
